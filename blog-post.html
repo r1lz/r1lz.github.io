@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Sachril Candra</title>
+    <meta name="description" content="Technical blog by Sachril Candra — Web Development, Pentesting, and Security Research.">
+    <meta name="theme-color" content="#060910">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="r1lz">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Custom layout for single post page */
+        .post-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 120px 24px 80px;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            color: var(--green);
+            margin-bottom: 32px;
+            transition: var(--tr);
+            border: 1px solid rgba(57,211,83,0.2);
+            padding: 6px 14px;
+            border-radius: var(--r-sm);
+            background: rgba(57,211,83,0.03);
+        }
+        
+        .back-link:hover {
+            color: var(--txt);
+            border-color: var(--green);
+            background: var(--gglow);
+            transform: translateX(-4px);
+        }
+        
+        .post-header {
+            margin-bottom: 36px;
+            border-bottom: 1px solid var(--bdr-l);
+            padding-bottom: 24px;
+        }
+        
+        .post-header .bcat {
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+        
+        .post-header h1 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--txt);
+            margin-bottom: 12px;
+        }
+        
+        .post-meta-details {
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            color: var(--txt3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .post-body {
+            color: var(--txt2);
+            font-size: 1rem;
+            line-height: 1.85;
+        }
+        
+        .post-body h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--txt);
+            margin: 36px 0 16px;
+            border-left: 3px solid var(--green);
+            padding-left: 16px;
+        }
+        
+        .post-body h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--cyan);
+            margin: 28px 0 12px;
+        }
+        
+        .post-body p {
+            margin-bottom: 18px;
+        }
+        
+        .post-body a {
+            color: var(--blue);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        
+        .post-body strong {
+            color: var(--txt);
+            font-weight: 600;
+        }
+        
+        .post-body em {
+            color: var(--txt2);
+            font-style: italic;
+        }
+        
+        .post-body ul, .post-body ol {
+            padding-left: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .post-body li {
+            margin-bottom: 8px;
+        }
+        
+        .post-body pre {
+            background: var(--bg2);
+            border: 1px solid var(--bdr);
+            border-radius: var(--r-md);
+            padding: 18px 22px;
+            overflow-x: auto;
+            margin: 24px 0;
+            box-shadow: var(--sh);
+        }
+        
+        .post-body code {
+            font-family: var(--mono);
+            font-size: 0.88rem;
+            color: var(--green);
+        }
+        
+        .post-body pre code {
+            color: var(--cyan);
+            font-size: 0.82rem;
+        }
+        
+        .post-body blockquote {
+            border-left: 3px solid var(--blue);
+            background: var(--bglow);
+            padding: 16px 24px;
+            border-radius: 0 var(--r-md) var(--r-md) 0;
+            margin: 24px 0;
+        }
+        
+        .post-body blockquote p {
+            color: var(--txt);
+            margin-bottom: 0;
+        }
+        
+        .error-container {
+            text-align: center;
+            padding: 80px 24px;
+        }
+        
+        .error-title {
+            font-family: var(--mono);
+            color: var(--red);
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+        
+        .error-desc {
+            color: var(--txt2);
+            margin-bottom: 32px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <!-- Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Header / Navbar (simplified for subpage) -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><span class="lb">[</span>r1lz<span class="lb">]</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">← Beranda</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Post Wrapper -->
+    <main class="post-wrapper">
+        <a href="index.html#blog" class="back-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-right:4px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            [ back to home ]
+        </a>
+        
+        <div id="postContent">
+            <!-- Loading State / Injected by JS -->
+            <div style="text-align:center; padding:100px 0; color:var(--txt3); font-family:var(--mono);">
+                Initializing connection...
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-wrap">
+                <span class="nav-logo"><span class="lb">[</span>r1lz<span class="lb">]</span></span>
+                <p>Web Developer · Pentester · Indonesia 🇮🇩</p>
+                <p class="foot-copy">© 2026 Rilz. Built with ❤️ and a lot of terminal commands.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shared Blog Data -->
+    <script src="blog-posts.js"></script>
+    <script src="blog-content.js"></script>
+
+    <!-- Inline script to load and render the post -->
+    <script>
+        (function() {
+            const contentContainer = document.getElementById('postContent');
+
+            function escapeHtml(str) {
+                if (str == null) return '';
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            function renderError(message) {
+                contentContainer.innerHTML = `
+                    <div class="error-container">
+                        <div class="error-title">[ ERROR: ${escapeHtml(message)} ]</div>
+                        <p class="error-desc">Artikel yang Anda cari tidak ada di server ini atau telah dihapus.</p>
+                        <a href="index.html#blog" class="back-link" style="margin-bottom:0;">← Kembali ke Beranda</a>
+                    </div>
+                `;
+            }
+
+            const postId = parseInt(new URLSearchParams(window.location.search).get('id'), 10);
+
+            if (isNaN(postId)) {
+                renderError('Celah Keamanan: ID Artikel Tidak Valid.');
+                return;
+            }
+
+            const post = BLOG_POSTS.find(p => p.id === postId);
+            const body = BLOG_CONTENT[postId];
+
+            if (!post || !body) {
+                renderError('Celah Keamanan: Artikel Tidak Ditemukan.');
+                return;
+            }
+
+            document.title = `${post.title} | Sachril Candra`;
+            document.querySelector('meta[name="description"]').setAttribute('content', post.excerpt);
+
+            contentContainer.innerHTML = `
+                <article class="post-header">
+                    <span class="bcat ${catMap[post.cat]}">${escapeHtml(catLabel[post.cat])}</span>
+                    <h1>${escapeHtml(post.title)}</h1>
+                    <div class="post-meta-details">
+                        <span>${escapeHtml(post.date)}</span>
+                        <span>·</span>
+                        <span>${escapeHtml(post.read)} read</span>
+                    </div>
+                </article>
+                <div class="post-body">
+                    ${body}
+                </div>
+            `;
+        })();
+    </script>
+    <script src="particles.js"></script>
+</body>
+</html>
